@@ -3,21 +3,12 @@ import { useRouter } from 'next/router';
 import GiveShell, { plex } from '../../components/give/GiveShell';
 import styles from '../../styles/Give/Give.module.css';
 import { MANAGE_URL, formatCents } from '../../tools/banquetGiving';
-
-// Tells Google Tag Manager about a gift, once per gift even if the page is reloaded.
-// A trigger on the custom event "donation" in Tag Manager can read these fields.
-const reportDonation = (id, details) => {
-   const key = `donation-reported-${id}`;
-   try {
-      if (sessionStorage.getItem(key)) return;
-      sessionStorage.setItem(key, '1');
-   } catch (e) {}
-   window.dataLayer = window.dataLayer || [];
-   window.dataLayer.push({ event: 'donation', currency: 'USD', transaction_id: id, ...details });
-};
+import { givebutterDonation, reportDonation } from '../../tools/reportDonation';
 
 // The site's Givebutter forms send donors here too (each campaign's "Thank you page"
 // setting), with gb_transaction, gb_amount, gb_frequency and gb_campaign in the address.
+// gb_reported=1 is added by our own donate form when it has already told Tag Manager
+// about the gift, so it is not counted a second time here.
 // Returns null when the address has none of them.
 const givebutterGift = (query) => {
    const text = (value) => (typeof value === 'string' ? value.trim() : '');
@@ -27,7 +18,7 @@ const givebutterGift = (query) => {
    const frequency = text(query.gb_frequency).toLowerCase();
    const campaign = text(query.gb_campaign);
    if (!number && !amount && !frequency && !campaign) return null;
-   return { number, amount, frequency, campaign };
+   return { number, amount, frequency, campaign, reported: text(query.gb_reported) === '1' };
 };
 
 const FREQUENCIES = { monthly: 'Every month', quarterly: 'Every quarter', yearly: 'Every year' };
@@ -66,13 +57,11 @@ export default function GiveThanks() {
    }, [sessionId]);
 
    useEffect(() => {
-      if (!butter?.number) return;
-      reportDonation(butter.number, {
-         donation_source: 'givebutter',
-         ...(butter.amount ? { value: butter.amount / 100 } : {}),
-         donation_frequency: butter.frequency || 'once',
-         donation_campaign: butter.campaign,
-      });
+      if (!butter?.number || butter.reported) return;
+      reportDonation(
+         butter.number,
+         givebutterDonation({ dollars: butter.amount / 100, frequency: butter.frequency, campaign: butter.campaign })
+      );
    }, [butter?.number]);
 
    const firstName = gift?.name ? gift.name.trim().split(/\s+/)[0] : '';

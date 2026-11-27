@@ -5,6 +5,7 @@ import HeaderNComponent from '../texts/HeaderNComponent';
 import P from '../fonts/P';
 import Image from 'next/image'
 import theme from '../../styles/theme';
+import { givebutterDonation, reportDonation } from '../../tools/reportDonation';
 
 export default function DonationMasterForm({ headerText, secondaryText, secondaryAllign, color, widgetID, giveButterID }) {
     const [showApplePay, setShowApplePay] = useState(false);
@@ -20,18 +21,39 @@ export default function DonationMasterForm({ headerText, secondaryText, secondar
         }
     }, []);
 
-    // Givebutter's "Thank you page" setting: after a gift, its form (in a frame from
-    // givebutter.com) asks this page to go to the thank-you address. Our copy of the widget
-    // script predates that, so the request is handled here, the way Givebutter's own script does.
+    // Messages from Givebutter's form (in a frame from givebutter.com).
+    // 1. "donation.complete": the gift went through. Tag Manager is told right away, so the
+    //    gift is counted even if the donor closes the tab before the thank-you page opens.
+    // 2. "post_checkout.redirect" (the campaign's "Thank you page" setting, a few seconds
+    //    later): go to the thank-you address. Our copy of the widget script predates that,
+    //    so the request is handled here, the way Givebutter's own script does.
     useEffect(() => {
+        let reported = '';
         const onMessage = (event) => {
             if (event.origin !== 'https://givebutter.com') return;
             const data = event.data;
             if (!data || typeof data !== 'object' || data.givebutter !== true) return;
+            if (data.event === 'donation.complete') {
+                const id = data.transactionId == null ? '' : String(data.transactionId).trim();
+                if (!id) return;
+                reportDonation(
+                    id,
+                    givebutterDonation({
+                        dollars: Number.parseFloat(data.total),
+                        frequency: typeof data.frequency === 'string' ? data.frequency.toLowerCase() : '',
+                        campaign: typeof data.campaign?.code === 'string' ? data.campaign.code : '',
+                    })
+                );
+                reported = id;
+                return;
+            }
             if (data.event !== 'post_checkout.redirect' || typeof data.redirectUrl !== 'string') return;
             try {
                 const url = new URL(data.redirectUrl);
-                if (url.protocol === 'https:') window.location.assign(url.href);
+                if (url.protocol !== 'https:') return;
+                // Tell the thank-you page this gift is already counted.
+                if (reported && url.searchParams.get('gb_transaction') === reported) url.searchParams.set('gb_reported', '1');
+                window.location.assign(url.href);
             } catch (e) {}
         };
         window.addEventListener('message', onMessage);
