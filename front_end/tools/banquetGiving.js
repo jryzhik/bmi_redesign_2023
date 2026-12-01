@@ -29,7 +29,7 @@ export const DEFAULT_FUND = 'general';
 // The year-end goal on the Giving Tuesday page. Set RAISED_DOLLARS to the amount raised so
 // far and the progress bar appears; while it is null the page shows the goal without a bar.
 export const GOAL_DOLLARS = 500000;
-export const RAISED_DOLLARS = 76330;
+export const RAISED_DOLLARS = 89330;
 
 // Shown on the Giving Tuesday page once filled in; left out while empty.
 export const CHURCH_CAPTION = 'Revival Church, Brest | Building sponsored by First Redeemer Church'; // under the January / Today photos
