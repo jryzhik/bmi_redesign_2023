@@ -1,0 +1,810 @@
+/* Layout for the Giving Tuesday / End of Year page. Type comes from the site's own H1, H2, H3 and P
+   components; this file only places things. */
+.page {
+	position: relative;
+	border-bottom-left-radius: 7px;
+	border-bottom-right-radius: 7px;
+	overflow: hidden;
+	background: #3d6aa3;
+}
+
+.gradient {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4em;
+	padding: 5.5em 0 2.5em;
+	background: linear-gradient(
+		180deg,
+		#0e1830 0,
+		#1e335b 44em,
+		#3d6aa3 100%
+	);
+}
+
+@media (max-width: 700px) {
+	.gradient {
+		gap: 3.25em;
+		padding: 4.5em 0 2em;
+	}
+}
+
+.hero {
+	box-sizing: border-box;
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 2.5em 4em;
+	width: 100%;
+	max-width: 1200px;
+	padding: 0 5vw;
+}
+
+.heroText {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 1.25em;
+	flex: 1 1 340px;
+	max-width: 520px;
+}
+
+.heroMapBg {
+	position: absolute;
+	inset: -2em 0;
+	z-index: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	pointer-events: none;
+	color: #ec9d26;
+	opacity: 0.2;
+	filter: blur(4px);
+}
+
+.heroMapBg svg {
+	width: 100%;
+	height: 100%;
+	max-width: 900px;
+	object-fit: contain;
+}
+
+.heroGallery {
+	position: relative;
+	z-index: 1;
+	flex: 1 1 400px;
+	max-width: 620px;
+	width: 100%;
+}
+
+.heroSlides {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	border-radius: 7px;
+}
+
+.heroSlide {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: 0;
+	transition: opacity 0.7s ease-in-out;
+}
+
+.heroSlideActive {
+	opacity: 1;
+}
+
+.heroDots {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.heroDot {
+	width: 8px;
+	height: 8px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.35);
+	cursor: pointer;
+	transition: width 0.25s ease, background 0.25s ease;
+}
+
+.heroDotActive {
+	width: 24px;
+	background: #ffffff;
+}
+
+.heroActions {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.7em;
+}
+
+.heroButton {
+	width: 14em;
+	text-decoration: none;
+}
+
+.heroTrust {
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	letter-spacing: 0.02em;
+	color: rgba(255, 255, 255, 0.78);
+}
+
+.section {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2em;
+	width: 100%;
+	padding: 0 5vw;
+	/* Keeps a heading clear of the fixed menu when "Give before Dec 31" jumps to it. */
+	scroll-margin-top: 6em;
+}
+
+.sectionHeader {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.55em;
+	width: 100%;
+	max-width: 44em;
+}
+
+.sectionHeader h2 {
+	margin: 0;
+	text-wrap: balance;
+}
+
+.sectionIntro {
+	max-width: 34em;
+}
+
+.sectionIntro p {
+	margin: 0;
+	opacity: 0.9;
+	text-wrap: pretty;
+}
+
+.leftBlock {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2em;
+	width: 100%;
+	max-width: 1000px;
+}
+
+/* A readable column for body text under a centered heading. */
+.text {
+	display: flex;
+	flex-direction: column;
+	gap: 1.1em;
+	width: 100%;
+	max-width: 33em;
+}
+
+.centered {
+	align-items: center;
+	text-align: center;
+}
+
+.churchIntro {
+	gap: 0.6em;
+	margin-top: 0;
+}
+
+.churchIntro h3,
+.churchIntro p {
+	margin: 0;
+}
+
+.photos {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 1.25em;
+	width: 100%;
+	max-width: 780px;
+}
+
+.photos figure {
+	display: flex;
+	flex-direction: column;
+	gap: 0.65em;
+	margin: 0;
+}
+
+.photos img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	border-radius: 7px;
+	object-fit: cover;
+}
+
+.photoCaptionWrap {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2em;
+}
+
+.photoCaption {
+	font-size: 0.875rem;
+	line-height: 1.4;
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.gifts {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 2.25em 2em;
+	width: 100%;
+	max-width: 1000px;
+}
+
+.gift {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.45em;
+	width: 17.5em;
+	text-align: center;
+}
+
+.gift img {
+	width: 180px;
+	height: 180px;
+	margin-bottom: 0.65em;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.goalBars {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.5em;
+	width: 100%;
+	max-width: 820px;
+}
+
+.goalNumbers {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1.5em 6em;
+}
+
+.founderQuote {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85em;
+	margin: 0.25em 0 0;
+	padding: 0.15em 0 0.15em 1.25em;
+	border-left: 2px solid rgba(167, 230, 235, 0.55);
+}
+
+.founderQuote p {
+	margin: 0;
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+
+.founderAuthor h5 {
+	margin: 0;
+}
+
+/* --- How we got here --- */
+
+.storyWithStats {
+	display: grid;
+	grid-template-columns: minmax(0, 29em) minmax(240px, 270px);
+	align-items: center;
+	justify-content: space-between;
+	gap: 2.5em 4em;
+	width: 100%;
+	max-width: 1100px;
+}
+
+.storyLeft,
+.statsVertical {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.storyLeft {
+	align-items: flex-start;
+	justify-content: center;
+	gap: 1.35em;
+}
+
+.storyLeft .text {
+	max-width: 29em;
+}
+
+.storyHeading,
+.densityHeading {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.5em;
+}
+
+.storyHeading h2,
+.densityHeading h2 {
+	margin: 0;
+	line-height: 1.12;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+}
+
+.storyCopy,
+.densityCopy {
+	gap: 1.15em;
+}
+
+.storyCopy p,
+.densityCopy p,
+.statLead p,
+.storyStep p {
+	margin: 0;
+	text-wrap: pretty;
+}
+
+.storyLead > *,
+.densityLead > * {
+	font-size: 1.1875em;
+	line-height: 1.55;
+}
+
+.storyBody > *,
+.densityBody > * {
+	font-size: 1.05em;
+	line-height: 1.65;
+	opacity: 0.9;
+}
+
+.storySteps {
+	display: flex;
+	flex-direction: column;
+	gap: 0.95em;
+	margin-top: 0.3em;
+	padding: 0.2em 0 0.2em 1.2em;
+	border-left: 2px solid rgba(167, 230, 235, 0.55);
+}
+
+.storyStep {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25em;
+}
+
+.storyStep p {
+	font-size: 0.98em;
+	line-height: 1.55;
+	opacity: 0.92;
+}
+
+.storyStepLabel {
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #a7e6eb;
+}
+
+.statsVertical {
+	justify-content: center;
+	justify-self: end;
+	gap: 2.25em;
+	width: 100%;
+	max-width: 270px;
+}
+
+.stat {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25em;
+	min-width: 0;
+}
+
+.statLead > * {
+	font-size: 0.875em;
+	letter-spacing: 0.03em;
+	opacity: 0.78;
+}
+
+/* --- New believers need a church --- */
+
+.storyWithDensity {
+	grid-template-columns: minmax(0, 1fr) minmax(350px, 430px);
+	align-items: center;
+	gap: 2.5em 3.5em;
+}
+
+.storyWithDensity .storyLeft {
+	justify-content: center;
+	gap: 1.25em;
+}
+
+.storyWithDensity .storyLeft .text {
+	max-width: 33em;
+}
+
+.densityCard {
+	--block: 36px;
+	--block-gap: 6px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1.5em;
+	width: 100%;
+	padding: 1.5em 2em;
+	border-radius: 14px;
+}
+
+.densityPair {
+	display: grid;
+	grid-template-columns: minmax(115px, 0.85fr) minmax(162px, 1.15fr);
+	align-items: start;
+	gap: 1.5em 2em;
+	width: 100%;
+}
+
+.densityItem {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.85em;
+	min-width: 0;
+}
+
+.densityCountry {
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.densityCountryUs {
+	color: #a7e6eb;
+}
+
+.densityCountryBelarus {
+	color: #ffbe55;
+}
+
+/* One block is 1,000 people; the dot is the one church among them. */
+.blocksSlot {
+	display: flex;
+	align-items: flex-end;
+	min-height: calc(var(--block) * 3 + var(--block-gap) * 2);
+}
+
+.blocks {
+	display: grid;
+	grid-template-columns: repeat(4, var(--block));
+	gap: var(--block-gap);
+}
+
+.blocksSingle {
+	grid-template-columns: var(--block);
+}
+
+.blocks span {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: var(--block);
+	border-radius: 7px;
+	border: 1px solid rgba(255, 255, 255, 0.34);
+	background: rgba(255, 255, 255, 0.12);
+}
+
+.blocks span.blockChurch {
+	border-color: rgba(255, 190, 85, 0.8);
+}
+
+.blocks i {
+	width: calc(var(--block) * 0.44);
+	height: calc(var(--block) * 0.44);
+	border-radius: 50%;
+	background: #ffbe55;
+}
+
+.densityMetric {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2em;
+}
+
+.densityValue {
+	font-family: inherit;
+	font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+	font-weight: 700;
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+	color: #ffffff;
+}
+
+.densityUnit {
+	font-family: inherit;
+	font-size: 0.9375rem;
+	line-height: 1.35;
+	color: rgba(255, 255, 255, 0.84);
+}
+
+.densityLegend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65em 1.25em;
+	width: 100%;
+	padding-top: 1em;
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.legendItem {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	font-size: 0.8125rem;
+	line-height: 1.3;
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.legendBlock {
+	width: 12px;
+	height: 12px;
+	border-radius: 3px;
+	border: 1px solid rgba(255, 255, 255, 0.42);
+	background: rgba(255, 255, 255, 0.14);
+}
+
+.legendDot {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: #ffbe55;
+}
+
+/* --- FAQ --- */
+
+.faqSection {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.25em;
+	width: 100%;
+	max-width: 36em;
+	margin-top: 0.75em;
+}
+
+.faqSection h3 {
+	margin: 0;
+}
+
+.faqList {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.faqItem {
+	padding: 0.95em 0;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.faqItem summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1em;
+	list-style: none;
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.4;
+	color: #ffffff;
+	cursor: pointer;
+}
+
+.faqItem summary::-webkit-details-marker {
+	display: none;
+}
+
+.faqItem summary::after {
+	content: '+';
+	flex-shrink: 0;
+	font-size: 1.25em;
+	font-weight: 400;
+	color: #a7e6eb;
+}
+
+.faqItem[open] summary::after {
+	content: '−';
+}
+
+.faqItem p {
+	margin: 0.65em 0 0;
+	font-size: 0.9375rem;
+	line-height: 1.6;
+	color: rgba(255, 255, 255, 0.9);
+	text-wrap: pretty;
+}
+
+/* --- Raised footer photo with trust meta overlay --- */
+
+.footerPhotoBand {
+	box-sizing: border-box;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	padding: 0.5em 5vw clamp(14em, 22vw, 21em);
+}
+
+.footerPhotoBand::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	background: linear-gradient(
+		180deg,
+		#3d6aa3 0%,
+		rgba(44, 77, 124, 0.88) 28%,
+		rgba(20, 36, 68, 0.62) 56%,
+		rgba(14, 24, 48, 0.18) 80%,
+		rgba(14, 24, 48, 0) 100%
+	);
+}
+
+.bottom {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+}
+
+.bottom img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	/* On narrow screens the sides are cropped; keep the reader in view. */
+	object-position: 12% 50%;
+}
+
+.footerContent {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2.25em;
+	width: 100%;
+	max-width: 960px;
+}
+
+.givingMeta {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 1.5em 3em;
+	width: 100%;
+	padding-top: 1.5em;
+	border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.givingMetaItem {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4em;
+}
+
+.givingMetaLabel {
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #a7e6eb;
+}
+
+.givingMetaText,
+.givingAddress {
+	margin: 0;
+	font-size: 0.9375rem;
+	font-style: normal;
+	line-height: 1.55;
+	color: rgba(255, 255, 255, 0.92);
+	text-wrap: pretty;
+}
+
+.givingAddress {
+	font-weight: 600;
+	color: #ffffff;
+}
+
+.contactLink {
+	color: #ffffff;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+	.storyWithDensity {
+		grid-template-columns: 1fr;
+		gap: 2em;
+	}
+
+	.storyWithDensity .storyLeft {
+		height: auto;
+	}
+
+	.densityCard {
+		max-width: 460px;
+	}
+}
+
+@media (max-width: 768px) {
+	.storyWithStats {
+		grid-template-columns: 1fr;
+		gap: 2.25em;
+	}
+
+	.storyLeft,
+	.statsVertical {
+		height: auto;
+	}
+
+	.storyLeft .text {
+		max-width: 33em;
+	}
+
+	.statsVertical {
+		justify-self: start;
+		max-width: none;
+		gap: 1.75em;
+	}
+
+	.footerPhotoBand {
+		padding: 0.5em 5vw clamp(12em, 36vw, 17em);
+	}
+}
+
+@media (max-width: 480px) {
+	.densityCard {
+		--block: 28px;
+		--block-gap: 5px;
+		padding: 1.25em 0;
+	}
+
+	.densityPair {
+		grid-template-columns: minmax(96px, 0.85fr) minmax(127px, 1.15fr);
+		gap: 1em 1.25em;
+	}
+}
