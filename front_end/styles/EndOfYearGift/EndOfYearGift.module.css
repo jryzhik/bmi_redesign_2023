@@ -1,11 +1,11 @@
 /* Layout for the Giving Tuesday / End of Year page. Type comes from the site's own H1, H2, H3 and P
    components; this file only places things. */
 .page {
+	--fade: 15em;
 	position: relative;
 	border-bottom-left-radius: 7px;
 	border-bottom-right-radius: 7px;
 	overflow: hidden;
-	background: #3d6aa3;
 }
 
 .gradient {
@@ -14,13 +14,20 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 4em;
-	padding: 5.5em 0 2.5em;
+	gap: 6em;
+	margin-bottom: calc(-1 * var(--fade) - 1em);
+	padding: 9em 0 calc(var(--fade) + 1em);
+	/* The last stops ease the blue out, so the fade has no visible starting line. */
 	background: linear-gradient(
 		180deg,
 		#0e1830 0,
-		#1e335b 44em,
-		#3d6aa3 100%
+		#1e335b 56em,
+		#3d6aa3 calc(100% - var(--fade)),
+		rgba(61, 106, 163, 0.93) calc(100% - 0.8 * var(--fade)),
+		rgba(61, 106, 163, 0.74) calc(100% - 0.6 * var(--fade)),
+		rgba(61, 106, 163, 0.45) calc(100% - 0.4 * var(--fade)),
+		rgba(61, 106, 163, 0.17) calc(100% - 0.2 * var(--fade)),
+		rgba(61, 106, 163, 0) 100%
 	);
 }
 
@@ -56,7 +63,8 @@
 
 .heroMapBg {
 	position: absolute;
-	inset: -2em 0;
+	inset: -17em 0;
+	top: 30%;
 	z-index: 0;
 	display: flex;
 	align-items: center;
@@ -64,13 +72,13 @@
 	pointer-events: none;
 	color: #ec9d26;
 	opacity: 0.2;
-	filter: blur(4px);
+	filter: blur(7px);
 }
 
 .heroMapBg svg {
 	width: 100%;
 	height: 100%;
-	max-width: 900px;
+	max-width: 100%;
 	object-fit: contain;
 }
 
@@ -153,6 +161,7 @@
 	align-items: center;
 	gap: 2em;
 	width: 100%;
+	max-width: 1200px;
 	padding: 0 5vw;
 	/* Keeps a heading clear of the fixed menu when "Give before Dec 31" jumps to it. */
 	scroll-margin-top: 6em;
@@ -220,7 +229,6 @@
 	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 	gap: 1.25em;
 	width: 100%;
-	max-width: 780px;
 }
 
 .photos figure {
@@ -253,7 +261,7 @@
 .gifts {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: center;
+	justify-content: space-between;
 	gap: 2.25em 2em;
 	width: 100%;
 	max-width: 1000px;
@@ -279,17 +287,27 @@
 .goalBars {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
+	align-items: stretch;
 	gap: 1.5em;
 	width: 100%;
-	max-width: 820px;
+	max-width: 1100px;
+}
+
+.goalBarWrap {
+	width: 100%;
+}
+
+.goalBars .goalBarWrap > * {
+	width: 100%;
+	max-width: none;
 }
 
 .goalNumbers {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: center;
-	gap: 1.5em 6em;
+	justify-content: space-between;
+	gap: 1.5em 3em;
+	width: 100%;
 }
 
 .founderQuote {
@@ -656,7 +674,7 @@
 	text-wrap: pretty;
 }
 
-/* --- Raised footer photo with trust meta overlay --- */
+/* --- Raised footer photo with bottom-aligned vertical trust meta --- */
 
 .footerPhotoBand {
 	box-sizing: border-box;
@@ -664,8 +682,10 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	justify-content: flex-end;
 	width: 100%;
-	padding: 0.5em 5vw clamp(14em, 22vw, 21em);
+	min-height: clamp(30em, 48vw, 42em);
+	padding: clamp(12em, 22vw, 2em) 5vw 15em;
 }
 
 .footerPhotoBand::before {
@@ -677,10 +697,11 @@
 	background: linear-gradient(
 		180deg,
 		#3d6aa3 0%,
-		rgba(44, 77, 124, 0.88) 28%,
-		rgba(20, 36, 68, 0.62) 56%,
-		rgba(14, 24, 48, 0.18) 80%,
-		rgba(14, 24, 48, 0) 100%
+		rgba(61, 106, 163, 0.65) 18%,
+		rgba(20, 36, 68, 0.08) 42%,
+		rgba(14, 24, 48, 0.5) 66%,
+		rgba(10, 18, 38, 0.8) 88%,
+		rgba(10, 18, 38, 0.88) 100%
 	);
 }
 
@@ -695,8 +716,8 @@
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	/* On narrow screens the sides are cropped; keep the reader in view. */
-	object-position: 12% 50%;
+	/* Keep the reader clearly visible in the upper-left open area of the photo. */
+	object-position: 12% 48%;
 }
 
 .footerContent {
@@ -705,106 +726,188 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 2.25em;
 	width: 100%;
-	max-width: 960px;
+	max-width: 36em;
+	text-shadow: 0 1px 12px rgba(10, 20, 42, 0.45);
+	margin-top: -5em;
 }
 
 .givingMeta {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-	gap: 1.5em 3em;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.75em;
 	width: 100%;
-	padding-top: 1.5em;
-	border-top: 1px solid rgba(255, 255, 255, 0.22);
+	padding-top: 1.75em;
+	border-top: 1px solid rgba(255, 255, 255, 0.24);
 }
 
 .givingMetaItem {
 	display: flex;
 	flex-direction: column;
-	gap: 0.4em;
+	align-items: center;
+	gap: 0.55em;
+	width: 100%;
+	text-align: center;
 }
 
-.givingMetaLabel {
-	font-size: 0.75rem;
-	font-weight: 700;
-	line-height: 1.2;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: #a7e6eb;
-}
-
-.givingMetaText,
-.givingAddress {
+.givingMetaItem p {
 	margin: 0;
-	font-size: 0.9375rem;
-	font-style: normal;
-	line-height: 1.55;
-	color: rgba(255, 255, 255, 0.92);
+	line-height: 1.65;
 	text-wrap: pretty;
 }
 
 .givingAddress {
+	margin: 0;
+	font-style: normal;
+}
+
+.givingAddress p {
 	font-weight: 600;
+}
+
+.givingContact {
+	margin: 0;
+	font-size: 1em;
+	line-height: 1.6;
 	color: #ffffff;
 }
 
 .contactLink {
+	font-weight: 600;
 	color: #ffffff;
 	text-decoration: underline;
 	text-underline-offset: 3px;
 }
 
-@media (max-width: 900px) {
+/* --- Responsive breakpoints --- */
+@media (max-width: 960px) {
+	.hero {
+		flex-direction: column;
+		gap: 2.25em;
+	}
+	.heroText,
+	.heroGallery {
+		flex: none;
+		width: 100%;
+		max-width: 620px;
+	}
+	.heroMapBg {
+		inset: 0;
+		top: 5%;
+		opacity: 0.16;
+		filter: blur(5px);
+	}
+	.gifts {
+		justify-content: center;
+	}
 	.storyWithDensity {
 		grid-template-columns: 1fr;
 		gap: 2em;
 	}
-
 	.storyWithDensity .storyLeft {
 		height: auto;
 	}
-
 	.densityCard {
 		max-width: 460px;
+		padding: 1.25em 0;
 	}
 }
-
 @media (max-width: 768px) {
+	.page {
+		--fade: 7em;
+	}
+	.gradient {
+		gap: 3.5em;
+		padding: 4.5em 0 calc(var(--fade) + 1.5em);
+	}
+	.section {
+		gap: 1.65em;
+	}
 	.storyWithStats {
 		grid-template-columns: 1fr;
 		gap: 2.25em;
 	}
-
 	.storyLeft,
 	.statsVertical {
 		height: auto;
 	}
-
 	.storyLeft .text {
 		max-width: 33em;
 	}
-
 	.statsVertical {
-		justify-self: start;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+		justify-self: stretch;
 		max-width: none;
-		gap: 1.75em;
+		gap: 1.5em 2em;
 	}
-
+	.goalNumbers {
+		gap: 1.25em 2em;
+	}
 	.footerPhotoBand {
-		padding: 0.5em 5vw clamp(12em, 36vw, 17em);
+		min-height: clamp(26em, 75vw, 34em);
+		padding: calc(var(--fade) + 4.5em) 5vw 2.75em;
+	}
+	.bottom img {
+		object-position: 18% 35%;
 	}
 }
-
 @media (max-width: 480px) {
+	.gradient {
+		gap: 2.75em;
+		padding: 3.75em 0 calc(var(--fade) + 1.25em);
+	}
+	.heroActions {
+		width: 100%;
+	}
+	.heroButton {
+		width: 100%;
+		max-width: 16em;
+	}
+	.gifts {
+		gap: 2em;
+	}
+	.gift {
+		width: 100%;
+		max-width: 22em;
+	}
+	.gift img {
+		width: 150px;
+		height: 150px;
+	}
+	.statsVertical {
+		grid-template-columns: 1fr;
+		gap: 1.5em;
+	}
+	.storyLead > *,
+	.densityLead > * {
+		font-size: 1.075em;
+	}
 	.densityCard {
 		--block: 28px;
 		--block-gap: 5px;
-		padding: 1.25em 0;
+		padding: 0.75em 0;
 	}
-
 	.densityPair {
 		grid-template-columns: minmax(96px, 0.85fr) minmax(127px, 1.15fr);
 		gap: 1em 1.25em;
+	}
+	.faqItem summary {
+		align-items: flex-start;
+		font-size: 0.95rem;
+	}
+	.footerPhotoBand {
+		padding: calc(var(--fade) + 3.5em) 5vw 2.25em;
+	}
+}
+@media (max-width: 360px) {
+	.densityCard {
+		--block: 24px;
+		--block-gap: 4px;
+	}
+	.densityPair {
+		grid-template-columns: minmax(84px, 0.85fr) minmax(108px, 1.15fr);
+		gap: 0.75em 1em;
 	}
 }

@@ -29,6 +29,14 @@ const heroPhotos = [
       src: '/img/giving-tuesday/festival-arena.jpg',
       alt: 'A full arena in Minsk during the May 2026 Festival of Hope outreach service',
    },
+   {
+      src: '/img/gallery/general/pastor_conference.jpg',
+      alt: 'Pastors from different churches in Belarus standing together, holding Bibles',
+   },
+   {
+      src: 'https://byelorussianmission.org/_next/image?url=https%3A%2F%2Fmcusercontent.com%2F1e09f93cfd48188e8277f2119%2Fimages%2F0d91cd8a-2c15-0d75-d3ca-c60c9c75de9a.jpg&w=1920&q=75',
+      alt: 'A young man in Belarus reading a Bible storybook',
+   }
 ];
 
 const stats = [
@@ -165,13 +173,12 @@ export default function EndOfYearGift() {
                      <H1 text="The doors in Belarus are wide open" color={WHITE} />
                      <P
                         color={WHITE}
-                        text="In May 2026, nearly 31,000 people came to hear the gospel in Minsk, and more than 2,000 responded. Before December 31, your tax-deductible year-end gift helps provide local churches, Bibles, and children’s care where new believers can grow."
+                        text="Before December 31, your tax-deductible year-end gift helps provide local churches, Bibles, and children’s care where new believers can grow."
                      />
                      <div className={styles.heroActions}>
                         <a className={styles.heroButton} href="#give">
                            <RoundedButton text="Give before Dec 31" passedStyle={buttonStyles.submitButtonWhite} callBackFunction={null} />
                         </a>
-                        <span className={styles.heroTrust}>US 501(c)(3) · ECFA Accredited · 100% Tax-Deductible</span>
                      </div>
                   </div>
 
@@ -210,7 +217,6 @@ export default function EndOfYearGift() {
                   <div className={styles.storyWithStats}>
                      <div className={styles.storyLeft}>
                         <div className={styles.storyHeading}>
-                           <TITLE text="Twelve years in Belarus" color={LIGHT_BLUE} />
                            <H2 text="How we got here" color={WHITE} style={{ textAlign: 'left' }} />
                         </div>
                         <div className={`${styles.text} ${styles.storyCopy}`}>
@@ -265,7 +271,6 @@ export default function EndOfYearGift() {
 
                <section className={styles.section}>
                   <div className={`${styles.sectionHeader} ${styles.centered}`}>
-                     <TITLE text="Where your gift goes" color={LIGHT_BLUE} />
                      <H2 text="What your year-end gift does" color={WHITE} style={{ textAlign: 'center' }} />
                      <div className={styles.sectionIntro}>
                         <P
@@ -406,13 +411,15 @@ export default function EndOfYearGift() {
                </section>
                <section className={styles.section}>
                   <div className={`${styles.sectionHeader} ${styles.centered}`}>
-                     <TITLE text="2026 Year-End Campaign" color={LIGHT_BLUE} />
+                    
                      <H2 text={`Our year-end giving goal: ${dollars(GOAL_DOLLARS)}`} color={WHITE} style={{ textAlign: 'center' }} />
                   </div>
 
-                  {percentRaised === null ? null : (
+                                {percentRaised === null ? null : (
                      <div className={styles.goalBars}>
-                        <TwoProgressOfHundred percentRaised={percentRaised} color1={LIGHT_BLUE} color2={WHITE} />
+                        <div className={styles.goalBarWrap}>
+                           <TwoProgressOfHundred percentRaised={percentRaised} color1={LIGHT_BLUE} color2={WHITE} />
+                        </div>
                         <div className={styles.goalNumbers}>
                            <BarNText
                               percentText={`${percentRaised}%`}
@@ -485,33 +492,35 @@ export default function EndOfYearGift() {
                <div className={styles.footerContent}>
                   <div className={styles.givingMeta}>
                      <div className={styles.givingMetaItem}>
-                        <span className={styles.givingMetaLabel}>Give by check</span>
-                        <p className={styles.givingMetaText}>
-                           Make checks payable to <strong>Byelorussian Mission, Inc.</strong>, postmarked by December 31, and mail to:
-                        </p>
+                        <TITLE text="Give by check" color={WHITE} />
+                        <P
+                           color={WHITE}
+                           textAlign="center"
+                           text="Prefer to give by check? Make it payable to Byelorussian Mission, Inc., postmarked by December 31, and mail it to:"
+                        />
                         <address className={styles.givingAddress}>
-                           3395 Chamblee Gap Road, Cumming, GA 30040
+                           <P color={WHITE} textAlign="center" text="3395 Chamblee Gap Road, Cumming, GA 30040" />
                         </address>
                      </div>
 
                      <div className={styles.givingMetaItem}>
-                        <span className={styles.givingMetaLabel}>Tax &amp; financial accountability</span>
-                        <p className={styles.givingMetaText}>
-                           Byelorussian Mission, Inc. is a US 501(c)(3) nonprofit, accredited since 2019 by the Evangelical Council for Financial Accountability. All year-end gifts are tax-deductible to the extent allowed by law, and our Form 990s are public.
-                           {QUESTIONS_CONTACT ? (
-                              <>
-                                 {' '}
-                                 Questions? Call {QUESTIONS_CONTACT.name} at{' '}
-                                 <a className={styles.contactLink} href={`tel:${QUESTIONS_CONTACT.phone}`}>
-                                    {QUESTIONS_CONTACT.phone}
-                                 </a>
-                                 .
-                              </>
-                           ) : null}
-                        </p>
+                        <TITLE text="Tax & financial accountability" color={WHITE} />
+                        <P
+                           color={WHITE}
+                           textAlign="center"
+                           text="Byelorussian Mission, Inc. is a US 501(c)(3), accredited since 2019 by the Evangelical Council for Financial Accountability. All year-end gifts are tax-deductible to the extent allowed by law. Our Form 990s are public."
+                        />
+                        {QUESTIONS_CONTACT ? (
+                           <p className={styles.givingContact}>
+                              Questions? Call {QUESTIONS_CONTACT.name} at{' '}
+                              <a className={styles.contactLink} href={`tel:${QUESTIONS_CONTACT.phone}`}>
+                                 {QUESTIONS_CONTACT.phone}
+                              </a>
+                              .
+                           </p>
+                        ) : null}
                      </div>
                   </div>
-
                </div>
             </div>
          </div>
