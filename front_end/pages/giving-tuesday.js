@@ -43,6 +43,12 @@ const gifts = [
       image: '/img/giving-tuesday/daycare-meal.jpg',
       alt: 'Boys at a day care center table with plates of hot food',
    },
+    {
+      title: '50 day care centers',
+      text: 'give children at risk a hot meal, help with homework, and Bible lessons.',
+      image: '/img/giving-tuesday/daycare-meal.jpg',
+      alt: 'Boys at a day care center table with plates of hot food',
+   },
 ];
 
 const dollars = (amount) => `$${amount.toLocaleString('en-US')}`;
