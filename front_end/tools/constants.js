@@ -132,7 +132,9 @@ export const menu = [
          // ['Banquet', 'banquet'],
          ['Calendar', 'calendar'],
          ['Trip Registration', 'trip'],
+         ['End of Year Gift', 'end-of-year-gift']
       ],
+
    },
    // {
    //    primary: ['Banquet', 'banquet'],
