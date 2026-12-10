@@ -14,6 +14,13 @@ import {
    monthlyStart,
    toCents,
 } from '../../tools/banquetGiving';
+import {
+   YEAR_END_GIFT_AD_SOURCE,
+   YEAR_END_GIFT_PATH,
+   YEAR_END_GIFT_VARIANT_COOKIE,
+   YEAR_END_GIFT_VARIANT_FIELD,
+   isYearEndGiftVariant,
+} from '../../tools/yearEndGiftExperiment';
 
 const stripe = stripePackage(process.env.NEXT_PUBLIC_STRIPE_SECRET_KEY, { maxNetworkRetries: 2 });
 
@@ -109,7 +116,9 @@ const startMonthlyGift = async (session, existing) => {
 };
 
 const createSession = async (req, res) => {
-   const { fund, monthlyKind } = req.body || {};
+   const { fund, monthlyKind, yearEndGiftVariant } = req.body || {};
+   const experimentVariant = isYearEndGiftVariant(yearEndGiftVariant) &&
+      isYearEndGiftVariant(req.cookies[YEAR_END_GIFT_VARIANT_COOKIE]) ? yearEndGiftVariant : null;
    if (!FUNDS.some((item) => item.key === fund)) {
       return res.status(400).json({ error: { message: 'Please choose a fund.' } });
    }
@@ -136,6 +145,7 @@ const createSession = async (req, res) => {
       one_time: (giftCents / 100).toFixed(2),
       monthly: (monthlyCents / 100).toFixed(2),
       monthly_choice: monthlyCents ? monthlyKind || 'custom' : 'none',
+      ...(experimentVariant ? { [YEAR_END_GIFT_VARIANT_FIELD]: experimentVariant } : {}),
    };
    const origin = originOf(req);
 
@@ -151,7 +161,9 @@ const createSession = async (req, res) => {
          },
       },
       success_url: `${origin}/give/thanks?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/giving-tuesday#give`,
+      cancel_url: experimentVariant
+         ? `${origin}${YEAR_END_GIFT_PATH}?ab_source=${YEAR_END_GIFT_AD_SOURCE}#give`
+         : `${origin}/giving-tuesday#give`,
    };
 
    if (giftCents) {
@@ -208,6 +220,8 @@ const sessionSummary = async (req, res) => {
       // The staff report tries again and shows any monthly gift that still hasn't started.
       console.error('banquet-giving monthly', session.id, e);
    }
+   const yearEndGiftVariant = session.metadata[YEAR_END_GIFT_VARIANT_FIELD];
+   const paid = session.status === 'complete' && session.payment_status === 'paid' && session.amount_total > 0;
    return res.json({
       name: session.customer_details?.name || '',
       email: session.customer_details?.email || '',
@@ -215,6 +229,10 @@ const sessionSummary = async (req, res) => {
       monthly: toCents(session.metadata.monthly),
       monthlyStart: formatStart(monthlyStart(new Date(session.created * 1000))),
       fund: session.metadata.fund,
+      ...(isYearEndGiftVariant(yearEndGiftVariant) ? {
+         yearEndGiftVariant,
+         yearEndGiftPayment: paid ? { amount: session.amount_total, currency: session.currency.toUpperCase() } : null,
+      } : {}),
    });
 };
 

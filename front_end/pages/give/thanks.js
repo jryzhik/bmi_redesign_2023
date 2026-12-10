@@ -3,7 +3,8 @@ import { useRouter } from 'next/router';
 import GiveShell, { plex } from '../../components/give/GiveShell';
 import styles from '../../styles/Give/Give.module.css';
 import { MANAGE_URL, formatCents } from '../../tools/banquetGiving';
-import { givebutterDonation, reportDonation } from '../../tools/reportDonation';
+import { givebutterDonation, reportDonation, reportYearEndGiftPaid } from '../../tools/reportDonation';
+import { yearEndGiftFormKey } from '../../tools/yearEndGiftExperiment';
 
 // The site's Givebutter forms send donors here too (each campaign's "Thank you page"
 // setting), with gb_transaction, gb_amount, gb_frequency and gb_campaign in the address.
@@ -52,6 +53,12 @@ export default function GiveThanks() {
          .then((data) => {
             setGift(data);
             report(data);
+            if (data?.yearEndGiftVariant) {
+               try {
+                  sessionStorage.removeItem(yearEndGiftFormKey(data.yearEndGiftVariant));
+               } catch (e) {}
+               if (data.yearEndGiftPayment) reportYearEndGiftPaid(sessionId, data.yearEndGiftVariant, data.yearEndGiftPayment);
+            }
          })
          .catch(() => report(null));
    }, [sessionId]);

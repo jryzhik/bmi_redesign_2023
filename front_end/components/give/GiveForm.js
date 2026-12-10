@@ -21,11 +21,12 @@ const EMPTY = { gift: null, giftOther: '', monthlyKind: null, monthlyOther: '', 
 
 // The pledge card: a one-time gift, an optional monthly pledge, a fund, and one plain
 // summary, then on to Stripe to pay. Lives at the end of the Giving Tuesday page.
-export default function GiveForm() {
+export default function GiveForm({ giftAmounts = GIFT_AMOUNTS, yearEndGiftVariant, storageKey = SAVED_KEY }) {
    const [choice, setChoice] = useState(EMPTY);
    const [sending, setSending] = useState(false);
    const [error, setError] = useState('');
-   const { gift, giftOther, monthlyKind, monthlyOther, fund } = choice;
+   const { gift: selectedGift, giftOther, monthlyKind, monthlyOther, fund } = choice;
+   const gift = selectedGift === 'other' || giftAmounts.includes(selectedGift) ? selectedGift : null;
    const update = (changes) => {
       setError('');
       setChoice((current) => ({ ...current, ...changes }));
@@ -34,21 +35,21 @@ export default function GiveForm() {
    // Keep the guest's choices if they come back from the payment page.
    useEffect(() => {
       try {
-         const saved = JSON.parse(sessionStorage.getItem(SAVED_KEY));
+         const saved = JSON.parse(sessionStorage.getItem(storageKey));
          if (saved) setChoice({ ...EMPTY, ...saved });
       } catch (e) {}
       // Coming back with the Back button restores the page as it was left, button still disabled.
       const onShow = () => setSending(false);
       window.addEventListener('pageshow', onShow);
       return () => window.removeEventListener('pageshow', onShow);
-   }, []);
+   }, [storageKey]);
    useEffect(() => {
       try {
-         sessionStorage.setItem(SAVED_KEY, JSON.stringify(choice));
+         sessionStorage.setItem(storageKey, JSON.stringify(choice));
       } catch (e) {}
-   }, [choice]);
+   }, [choice, storageKey]);
 
-   const giftCents = gift === 'other' ? toCents(giftOther) : (gift || 0) * 100;
+   const giftCents = toCents(gift === 'other' ? giftOther : gift);
    const matchCents = matchMonthlyCents(giftCents);
    const canMatch = matchCents >= MIN_CENTS;
    let monthlyCents = 0;
@@ -72,6 +73,7 @@ export default function GiveForm() {
                monthly: monthlyCents / 100,
                monthlyKind: monthlyCents ? monthlyKind : null,
                fund,
+               ...(yearEndGiftVariant ? { yearEndGiftVariant } : {}),
             }),
          });
          const result = await response.json();
@@ -91,7 +93,7 @@ export default function GiveForm() {
                <H3 text="My Giving Tuesday gift" color={theme.colors.NAVY} />
             </div>
             <div className={styles.amounts}>
-               {GIFT_AMOUNTS.map((amount) => (
+               {giftAmounts.map((amount) => (
                   <button
                      type="button"
                      key={amount}
@@ -99,7 +101,7 @@ export default function GiveForm() {
                      aria-pressed={gift === amount}
                      onClick={() => update({ gift: gift === amount ? null : amount })}
                   >
-                     {formatCents(amount * 100)}
+                     {formatCents(toCents(amount))}
                   </button>
                ))}
             </div>

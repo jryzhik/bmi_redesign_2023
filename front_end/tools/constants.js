@@ -208,16 +208,16 @@ export const paymentProviderButtonsContent = [
 
 export const HeroSlider = [
    {
-      imageUrl: '/img/hero_images/home_hero/giving-tuesday.webp',
-      // Shade behind the centered text on phones; hidden on wide screens (align: 'left').
+      imageUrl: '/img/hero_images/year-end-giving.webp',
+      // Shade behind the centered text on phones; hidden on wide screens (align: 'left').у
       color1: 'rgba(7, 11, 24, 0.8)',
       color2: 'rgba(7, 11, 24, 0.5)',
       align: 'left',
-      headerText: 'One Tuesday, Legacy Impact',
-      subHeading: 'Fund 6 Ministries, year long',
+      headerText: 'Support Local Churches in Belarus',
+      subHeading: 'Your gift helps build churches, provide Bibles, and care for children.',
       imageFocus: '72% 50%',
-      link: 'giving-tuesday',
-      buttonText: 'Learn where to Give',
+      link: 'end-of-year-gift',
+      buttonText: 'Make a Year-End Gift',
    },
    // Hidden after the 2026 banquet. Uncomment to bring the banquet slide back.
    // {

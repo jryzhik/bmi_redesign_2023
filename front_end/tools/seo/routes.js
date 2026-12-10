@@ -60,6 +60,13 @@ const ROUTE_SEO = {
          'In May, nearly 31,000 people came to hear the gospel in Minsk. This Giving Tuesday, December 1, 2026, help give new believers in Belarus a church to grow in.',
       ogImage: 'https://byelorussianmission.org/img/hero_images/home_hero/giving-tuesday.webp',
    },
+   '/end-of-year-gift': {
+      title: '2026 Year-End Gift for Belarus | Byelorussian Mission',
+      titleAbsolute: true,
+      description:
+         'Give by December 31, 2026 to help build local churches, provide Bibles, and care for children in Belarus. Make a tax-deductible year-end gift online.',
+      ogImage: 'https://byelorussianmission.org/img/giving-tuesday/festival-arena.jpg',
+   },
    '/give/*': { title: 'Give', index: false, follow: false, sitemap: false },
    '/matching': { index: false, follow: true, sitemap: false },
    '/completion': { index: false, follow: false, sitemap: false },
