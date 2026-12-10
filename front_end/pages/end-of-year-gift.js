@@ -15,10 +15,20 @@ import TwoProgressOfHundred from '../components/texts/twoProgressOfHundred'
 import buttonStyles from '../styles/Donate/ColorDonate.module.css'
 import styles from '../styles/EndOfYearGift/EndOfYearGift.module.css'
 import theme from '../styles/theme'
-import { CHURCH_CAPTION, GOAL_DOLLARS, QUESTIONS_CONTACT, RAISED_DOLLARS } from '../tools/banquetGiving'
+import { CHURCH_CAPTION, GIFT_AMOUNTS, GIFT_AMOUNTS_LOW, GOAL_DOLLARS, QUESTIONS_CONTACT, RAISED_DOLLARS } from '../tools/banquetGiving'
+import { reportYearEndGiftExposure } from '../tools/reportDonation'
+import routeSeo from '../tools/seo/routes'
+import {
+   YEAR_END_GIFT_AD_SOURCE,
+   YEAR_END_GIFT_PATH,
+   YEAR_END_GIFT_VARIANT_COOKIE,
+   isYearEndGiftVariant,
+   yearEndGiftFormKey,
+} from '../tools/yearEndGiftExperiment'
 
 const WHITE = theme.colors.WHITE;
 const LIGHT_BLUE = '#a7e6eb';
+const { title: pageTitle, description: pageDescription, ogImage } = routeSeo.getRouteSeo(YEAR_END_GIFT_PATH);
 
 const heroPhotos = [
    {
@@ -92,10 +102,27 @@ const faqItems = [
 
 const dollars = (amount) => `$${amount.toLocaleString('en-US')}`;
 
-export default function EndOfYearGift() {
+export function getServerSideProps({ req, res, query }) {
+   if (query.ab_source !== YEAR_END_GIFT_AD_SOURCE) return { props: { variant: null } };
+
+   res.setHeader('Cache-Control', 'private, no-store');
+   const savedVariant = req.cookies[YEAR_END_GIFT_VARIANT_COOKIE];
+   if (isYearEndGiftVariant(savedVariant)) return { props: { variant: savedVariant } };
+
+   const variant = Math.random() < 0.5 ? 'A' : 'B';
+   const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+   res.setHeader('Set-Cookie', `${YEAR_END_GIFT_VARIANT_COOKIE}=${variant}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax${secure}`);
+   return { props: { variant } };
+}
+
+export default function EndOfYearGift({ variant }) {
    const percentRaised = RAISED_DOLLARS ? Number(((100 * RAISED_DOLLARS) / GOAL_DOLLARS).toFixed(1)) : null;
    const [activePhoto, setActivePhoto] = useState(0);
    const [isPaused, setIsPaused] = useState(false);
+
+   useEffect(() => {
+      if (variant) reportYearEndGiftExposure(variant);
+   }, [variant]);
 
    useEffect(() => {
       if (isPaused || heroPhotos.length <= 1) return undefined;
@@ -104,10 +131,6 @@ export default function EndOfYearGift() {
       }, 4500);
       return () => clearInterval(timer);
    }, [isPaused]);
-
-   const pageTitle = 'Year-End Gift 2026: Support Churches in Belarus | Byelorussian Mission';
-   const pageDescription =
-      'After nearly 31,000 heard the gospel in Minsk, help local churches in Belarus welcome new believers. Give a tax-deductible year-end gift before December 31, 2026.';
 
    const structuredData = {
       '@context': 'https://schema.org',
@@ -143,18 +166,11 @@ export default function EndOfYearGift() {
    return (
       <>
          <Head>
-            <title>{pageTitle}</title>
-            <meta name="description" content={pageDescription} />
-            <meta name="robots" content="index, follow" />
-            <meta property="og:type" content="website" />
             <meta property="og:site_name" content="Byelorussian Mission, Inc." />
-            <meta property="og:title" content={pageTitle} />
-            <meta property="og:description" content={pageDescription} />
-            <meta property="og:image" content="/img/giving-tuesday/festival-arena.jpg" />
             <meta name="twitter:card" content="summary_large_image" />
             <meta name="twitter:title" content={pageTitle} />
             <meta name="twitter:description" content={pageDescription} />
-            <meta name="twitter:image" content="/img/giving-tuesday/festival-arena.jpg" />
+            <meta name="twitter:image" content={ogImage} />
             <script
                type="application/ld+json"
                dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -473,7 +489,11 @@ export default function EndOfYearGift() {
                      <H2 text="Make your year-end gift" color={WHITE} style={{ textAlign: 'center' }} />
                   </div>
 
-                  <GiveForm />
+                  <GiveForm
+                     giftAmounts={variant === 'A' ? GIFT_AMOUNTS : GIFT_AMOUNTS_LOW}
+                     yearEndGiftVariant={variant}
+                     storageKey={variant ? yearEndGiftFormKey(variant) : undefined}
+                  />
                </section>
             </div>
 

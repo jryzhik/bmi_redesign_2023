@@ -10,6 +10,9 @@ export const CAMPAIGNS = ['2026 Banquet', CAMPAIGN];
 // Same amounts, in the same order, as the banquet's paper pledge card.
 export const GIFT_AMOUNTS = [100000, 50000, 25000, 5000, 1000, 500, 250, 100];
 
+export const GIFT_AMOUNTS_LOW = [10000, 5000, 2500, 500, 100, 50, 25, 10];
+
+
 export const MONTHLY_OPTIONS = [
    { kind: '50', amount: 50, note: 'cares for one orphan' },
    { kind: '100', amount: 100 },
