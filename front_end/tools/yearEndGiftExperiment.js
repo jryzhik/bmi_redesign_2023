@@ -5,3 +5,19 @@ export const YEAR_END_GIFT_VARIANT_FIELD = 'year_end_gift_variant';
 
 export const isYearEndGiftVariant = (value) => value === 'A' || value === 'B';
 export const yearEndGiftFormKey = (variant) => `${YEAR_END_GIFT_VARIANT_COOKIE}-${variant}`;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
