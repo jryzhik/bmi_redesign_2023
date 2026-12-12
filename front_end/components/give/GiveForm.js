@@ -1,8 +1,6 @@
-import { useEffect, useState } from 'react';
-import H3 from '../fonts/H3';
-import theme from '../../styles/theme';
-import { plex, slab } from './GiveShell';
-import styles from '../../styles/Give/Give.module.css';
+import { useEffect, useState } from 'react'
+import styles from '../../styles/Give/Give.module.css'
+import theme from '../../styles/theme'
 import {
    DEFAULT_FUND,
    FUNDS,
@@ -14,14 +12,16 @@ import {
    giftSummary,
    matchMonthlyCents,
    toCents,
-} from '../../tools/banquetGiving';
+} from '../../tools/banquetGiving'
+import H3 from '../fonts/H3'
+import { plex, slab } from './GiveShell'
 
 const SAVED_KEY = 'banquet-giving';
 const EMPTY = { gift: null, giftOther: '', monthlyKind: null, monthlyOther: '', fund: DEFAULT_FUND };
 
 // The pledge card: a one-time gift, an optional monthly pledge, a fund, and one plain
 // summary, then on to Stripe to pay. Lives at the end of the Giving Tuesday page.
-export default function GiveForm({ giftAmounts = GIFT_AMOUNTS, yearEndGiftVariant, storageKey = SAVED_KEY }) {
+export default function GiveForm({ giftAmounts = GIFT_AMOUNTS, yearEndGiftVariant, storageKey = SAVED_KEY, givingNameEvent = 'My gift' }) {
    const [choice, setChoice] = useState(EMPTY);
    const [sending, setSending] = useState(false);
    const [error, setError] = useState('');
@@ -90,7 +90,7 @@ export default function GiveForm({ giftAmounts = GIFT_AMOUNTS, yearEndGiftVarian
          <section className={styles.step}>
             <div className={styles.heading}>
                <span className={`${styles.number} ${plex.className}`}>1</span>
-               <H3 text="My Giving Tuesday gift" color={theme.colors.NAVY} />
+               <H3 text={givingNameEvent} color={theme.colors.NAVY} />
             </div>
             <div className={styles.amounts}>
                {giftAmounts.map((amount) => (

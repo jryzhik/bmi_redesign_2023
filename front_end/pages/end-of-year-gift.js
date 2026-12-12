@@ -461,7 +461,7 @@ export default function EndOfYearGift({ variant }) {
                      />
                      <blockquote className={styles.founderQuote}>
                         <P
-                           color={WHITE}
+                           color ={WHITE}
                            text="Jesus prayed that His followers would be one, “so that the world may believe” (John 17:21). In Belarus we are watching that prayer answered. Thank you for being part of it."
                         />
                         <footer className={styles.founderAuthor}>
@@ -475,8 +475,12 @@ export default function EndOfYearGift({ variant }) {
                      <div className={styles.faqList}>
                         {faqItems.map((item) => (
                            <details className={styles.faqItem} key={item.question}>
-                              <summary>{item.question}</summary>
-                              <p>{item.answer}</p>
+                              <summary style={{ height: '60px' }}>
+                                 <H5 text={item.question} />
+                               </summary>
+                              <P
+                                 color={WHITE}
+                                 text={item.answer}                              />
                            </details>
                         ))}
                      </div>
@@ -493,6 +497,7 @@ export default function EndOfYearGift({ variant }) {
                      giftAmounts={variant === 'A' ? GIFT_AMOUNTS : GIFT_AMOUNTS_LOW}
                      yearEndGiftVariant={variant}
                      storageKey={variant ? yearEndGiftFormKey(variant) : undefined}
+                     givingNameEvent="My Year-End Gift"
                   />
                </section>
             </div>
